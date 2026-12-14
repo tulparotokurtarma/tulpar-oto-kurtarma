@@ -546,6 +546,19 @@ background:#ef1723;
 background:#08b346;
 }
 
+
+/* Direct quote and 7/24 call-to-action */
+.hero-quick{margin-top:17px;padding:14px;background:rgba(3,13,20,.94);border:1px solid rgba(255,255,255,.34);border-radius:13px;box-shadow:0 12px 28px #0007}
+.hero-quick strong{display:block;font-size:14px;color:#fff;letter-spacing:.02em}
+.hero-quick p{margin:5px 0 10px;font-size:13px;color:#d8e3ea}
+.hero-quick-call{display:flex;align-items:center;justify-content:center;min-height:53px;text-align:center;border-radius:10px;background:#eb1729;color:#fff;font-weight:900;font-size:15px;padding:10px}
+.quote-steps{background:#07131d}
+.quote-steps-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0 18px}
+.quote-steps-grid>div{background:#101d27;border:1px solid #30424f;border-radius:11px;padding:13px}
+.quote-steps-grid strong{display:block;color:#fff;font-size:13px}
+.quote-steps-grid p{color:#bdccd5;margin:6px 0 0;font-size:14px}
+.quote-steps .quote-fine{font-size:12px;margin:12px 0 0}
+@media(max-width:560px){.hero,.hero-content{min-height:700px}.hero-content{padding:105px 20px 23px;justify-content:flex-end}.hero h1{font-size:clamp(33px,9vw,44px)}.hero-sub{font-size:15px;line-height:1.35;margin-top:11px}.hero-tags{margin-top:13px}.hero-quick{margin-top:12px;padding:10px}.hero-quick-call{min-height:49px;font-size:13px}.badge{top:16px;right:14px;padding:10px 14px}.badge strong{font-size:29px}}
 </style>
 
 <script>
@@ -759,17 +772,21 @@ OTO KURTARMA
 
 <p class="hero-sub">
 
-İstanbul Avrupa Yakası’nda 7/24 oto çekici ve oto kurtarma.
-Aracınız yolda kaldıysa bulunduğunuz ilçeyi söyleyin, çekici müsaitliğini ve tahmini varış süresini öğrenin.
+Başakşehir, Bağcılar, Gaziosmanpaşa, Sultangazi, Küçükçekmece, Avcılar ve Esenyurt’ta 7/24 çekici hizmeti. Konumunuzu paylaşın, müsaitlik ve tahmini varış süresini öğrenin.
 
 </p>
 
 <p class="hero-sub">
 
-Çekici fiyatları konum, mesafe ve aracın durumuna göre değişir.
-Güncel fiyat ve çekici çağırmak için hemen arayın.
+Aracın alınacağı yer, bırakılacağı adres ve araç tipini söyleyin. Güncel taşıma ücretini telefonda öğrenin.
 
 </p>
+
+<div class="hero-quick" aria-label="Çekici fiyatı ve hızlı iletişim">
+<strong>7/24 ÇEKİCİ · FİYAT TELEFONDA</strong>
+<p>Konum + gidilecek adres + araç tipi = hızlı fiyat bilgisi.</p>
+<a class="hero-quick-call" href="tel:+905455212367" onclick="return gtag_report_conversion(this.href)">☎️ FİYAT VE MÜSAİTLİK İÇİN ARA</a>
+</div>
 
 <div class="hero-tags">
 
@@ -832,7 +849,7 @@ Güvenli<br>Taşıma
 
 <div>
 <b>📍</b>
-İstanbul<br>Geneli
+7 İlçede<br>Hizmet
 </div>
 
 <div>
@@ -843,6 +860,18 @@ Hızlı<br>İletişim
 </div>
 
 </div>
+
+<section class="quote-steps" aria-label="Çekici ücreti nasıl öğrenilir">
+<h2 class="section-title">ÇEKİCİ <span class="red">FİYATINI ÖĞRENİN</span></h2>
+<p class="section-sub">Fiyatı telefonda netleştirmek için üç bilgi yeterli. Konum ve müsaitliğe göre yönlendirme yapılır.</p>
+<div class="quote-steps-grid">
+<div><strong>01 · ALINACAK KONUM</strong><p>Aracın beklediği ilçe, mahalle veya konum bağlantısı.</p></div>
+<div><strong>02 · GİDİŞ ADRESİ</strong><p>Aracın bırakılacağı servis ya da açık adres.</p></div>
+<div><strong>03 · ARAÇ DURUMU</strong><p>Araç tipi, hareket edip etmediği ve varsa özel durumlar.</p></div>
+</div>
+<a class="action-btn call-btn" href="tel:+905455212367" onclick="return gtag_report_conversion(this.href)">☎️ 7/24 FİYAT İÇİN HEMEN ARA</a>
+<p class="section-sub quote-fine">Sabit fiyat vaadi yoktur; ücret mesafe, araç ve koşullara göre değişir.</p>
+</section>
 
 <section>
 

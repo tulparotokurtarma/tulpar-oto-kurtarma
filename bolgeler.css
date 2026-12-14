@@ -27,3 +27,10 @@ a[href^="tel:"]:is(.header-call,.topcall,.action-btn.call-btn,.btn.call,.mobile-
 a[href^="https://wa.me/"]:is(.action-btn.wa-btn,.btn.wa,.mobile-wa,.mobile .wa,.tr-whatsapp):focus-visible{
   outline:3px solid #fff;outline-offset:3px;
 }
+
+/* District-specific telephone quote prompt */
+.tr-price-banner{margin:18px 0 0;background:linear-gradient(135deg,#172632,#0a1720);border:1px solid #405868;border-left:4px solid #ef2737;border-radius:12px;padding:15px 17px;max-width:770px;box-shadow:0 6px 24px #0004}
+.tr-price-banner strong{display:block;color:#fff;font-weight:900;font-size:1rem;line-height:1.35}
+.tr-price-banner p{color:#d3e0e8;margin:7px 0 0;line-height:1.55;font-size:.92rem}
+.tr-price-banner .tr-price-points{display:block;margin-top:8px;color:#ffccd0;font-size:.85rem;font-weight:700}
+@media(max-width:600px){.tr-price-banner{padding:13px;margin-top:13px}.tr-price-banner p{font-size:.86rem}}
