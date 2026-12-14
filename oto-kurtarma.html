@@ -296,6 +296,14 @@ header{padding:8px 14px}
   .lead {font-size:16px;line-height:1.45}
   .price-info {margin-top:8px;line-height:1.4}
 }
+/* Acil hizmet aramalarında ilk ekranda iletişim ve okunabilirlik. */
+.hero-areas{font-size:14px;color:#e0e6eb;margin:10px 0 0;line-height:1.5}
+.red{color:#ff7881}
+header{gap:10px}
+.copy .lead{max-width:55ch}
+@media(max-width:620px){.copy{padding:16px 18px 20px}.copy .lead{margin:10px 0 4px}.hero-areas{font-size:13px}.shade{background:linear-gradient(to bottom,#02070bce,#02070bf7 90%)}.copy .actions{margin:6px 0}.breadcrumb{padding-top:5px;padding-bottom:5px}}
+@media(max-width:360px){.copy{padding-left:14px;padding-right:14px}.logo{width:100px}}
+.quick-nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px}.quick-nav a{display:flex;align-items:center;min-height:44px;padding:8px 10px;border:1px solid #394956;border-radius:8px;text-decoration:underline;text-underline-offset:3px}section[id]{scroll-margin-top:100px}
 </style>
 
 <script>
@@ -481,20 +489,15 @@ alt="İstanbul 7/24 oto kurtarma hizmeti">
 
 <span class="badge">7/24 OTO KURTARMA</span>
 
-<h1>
-Avrupa Yakası’nda
-<span class="red">7/24 Oto Kurtarma</span>
-</h1>
+<h1>7/24 <span class="red">Oto Kurtarma</span></h1>
 
-<p class="lead">
-Başakşehir, Bağcılar, Gaziosmanpaşa, Sultangazi, Küçükçekmece, Avcılar ve Esenyurt’ta arıza veya kaza sonrası 7/24 oto kurtarma. Aracınızın konumunu ve durumunu paylaşın; müsaitliği ve taşıma ücretini öğrenin.
-</p>
+<p class="lead">Aracınız arıza veya kaza nedeniyle hareket edemiyor mu? Binek, SUV ve uygun hafif ticari araçlar için oto kurtarıcı müsaitliğini ve taşıma ücretini 7/24 öğrenin.</p>
 <div class="actions">
 
 <a class="btn call"
 href="tel:+905455212367"
 onclick="return gtag_report_conversion(this.href)">
-☎️ 7/24 Fiyat İçin Ara · 0545 521 23 67
+☎️ Kurtarıcı Çağır · 0545 521 23 67
 </a>
 
 <a class="btn wa"
@@ -503,13 +506,15 @@ WhatsApp'tan Konum Gönder
 </a>
 
 </div>
-<p class="price-info">Aracın alınacağı konumu, bırakılacağı adresi ve araç tipini paylaşın. Ücret; mesafe, araç durumu ve taşıma koşullarına göre telefonda netleşir. 7/24 fiyat ve müsaitlik için arayın.</p>
+<p class="price-info"><strong>Fiyat bilgisi:</strong> Alınacak ve bırakılacak konum ile araç tipini paylaşın; ücret ve müsaitlik telefonda netleşir.</p>
+<p class="hero-areas"><strong>Hizmet ilçelerimiz:</strong> Başakşehir, Bağcılar, Gaziosmanpaşa, Sultangazi, Küçükçekmece, Avcılar ve Esenyurt.</p>
 
 </div>
 </div>
 
 
 
+<nav class="quick-nav" aria-label="Sayfa bölümleri"><a href="#kurtarici">Kurtarıcı çağırma</a><a href="#hizmet-bolgeleri">Hizmet ilçeleri</a><a href="#sorular">Fiyat ve sorular</a></nav>
 <section>
 
 <h2>OTO KURTARMA HİZMETLERİ</h2>
@@ -545,7 +550,7 @@ Lastik değişimi, akü takviye, yakıt desteği ve mekanik arıza tamiri hizmet
 
 </section>
 
-<section>
+<section id="kurtarici">
 
 <h2>Yakınınızda oto kurtarıcı mı arıyorsunuz?</h2>
 
@@ -561,7 +566,7 @@ Fiyat ve Müsaitlik İçin Ara
 
 </section>
 
-<section>
+<section id="hizmet-bolgeleri">
 
 <h2>HİZMET BÖLGELERİ</h2>
 
@@ -573,9 +578,9 @@ Fiyat ve Müsaitlik İçin Ara
 
 </section>
 
-<section>
+<section id="sorular">
 
-<h2>SIK SORULAN SORULAR</h2>
+<h2>Oto kurtarma fiyatları ve sık sorulan sorular</h2>
 
 <details>
 <summary>En yakın oto kurtarma ne kadar sürede gelir?</summary>
@@ -631,12 +636,13 @@ WhatsApp'tan Konum Gönder
 </section>
 
 <footer>
+<p><strong>Tulpar Oto Kurtarma</strong> · 7/24 iletişim<br>Telefon: <a href="tel:+905455212367" onclick="return gtag_report_conversion(this.href)">0545 521 23 67</a></p>
 
 <img loading="lazy" decoding="async" src="image (1).webp" alt="Tulpar Oto Kurtarma">
 
 <p>© 2026 Tulpar Oto Kurtarma</p>
 
-<nav class="service-nav" aria-label="Hizmet sayfaları"><a href="/oto-cekici.html">Oto Çekici</a><a href="/oto-kurtarma.html">Oto Kurtarma</a><a href="/yol-yardim.html">Çekici Yol Yardım</a></nav>
+<nav class="service-nav" aria-label="Hizmet sayfaları"><a href="/oto-cekici.html">Oto Çekici</a><a href="/oto-kurtarma.html">Oto Kurtarma</a><a href="/hizmet-bolgeleri.html">Hizmet Bölgeleri</a></nav>
 </footer>
 
 </div>
