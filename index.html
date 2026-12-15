@@ -26,6 +26,40 @@ function gtag(){
 
 gtag('js', new Date());
 gtag('config', 'AW-18446979494');
+/* Tulpar: Google website call conversion; only telephone links are redirected. */
+gtag('config', 'AW-18446979494/Xo9rCLH8j80dEKajmtxE', {
+  'phone_conversion_number': '0545 521 23 67',
+  'phone_conversion_callback': (function () {
+    var originalText = new WeakMap();
+    return function (formattedNumber, mobileNumber) {
+      var number = String(mobileNumber || '').trim();
+      var display = String(formattedNumber || '').trim();
+      if (!/^\+?\d{7,15}$/.test(number) || !display || !/\d/.test(display)) return;
+      function applyNumber() {
+        document.querySelectorAll('a[href="tel:+905455212367"],a[data-tulpar-call]').forEach(function (link) {
+          link.setAttribute('data-tulpar-call', '1');
+          link.setAttribute('href', 'tel:' + number);
+        });
+        var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        var node;
+        while ((node = walker.nextNode())) {
+          if (!node.parentElement || node.parentElement.closest('script,style,noscript,textarea,template,a[href^="https://wa.me/"]')) continue;
+          var source = originalText.get(node) || node.nodeValue;
+          var pattern = /(?:\+90[\s\u00a0]*545|0545)[\s\u00a0]*521[\s\u00a0]*23[\s\u00a0]*67(?!\d)/g;
+          var changed = source.replace(pattern, function () { return display; });
+          if (changed !== source || originalText.has(node)) {
+            originalText.set(node, source);
+            node.nodeValue = changed;
+          }
+        }
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyNumber, {once:true});
+      else if (document.body) applyNumber();
+    };
+  })()
+});
+/* End Tulpar website call conversion. */
+
 
 function gtag_report_conversion(url) {
 
