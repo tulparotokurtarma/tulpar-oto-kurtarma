@@ -13,7 +13,41 @@
 <link rel="stylesheet" href="/bolgeler.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana Sayfa","item":"https://tulparotokurtarma.com.tr/"},{"@type":"ListItem","position":2,"name":"Hizmet Bölgeleri","item":"https://tulparotokurtarma.com.tr/hizmet-bolgeleri.html"},{"@type":"ListItem","position":3,"name":"Menderes Mahallesi, İstanbul","item":"https://tulparotokurtarma.com.tr/menderes-cekici.html"}]},{"@type":"Service","@id":"https://tulparotokurtarma.com.tr/menderes-cekici.html#service","name":"Menderes Çekici","serviceType":"Oto çekici ve araç taşıma","url":"https://tulparotokurtarma.com.tr/menderes-cekici.html","description":"Menderes Mahallesi yakın çevresinde çekici ve oto kurtarma için konumunuzu iletin. Sınırlı hizmet alanında müsaitlik ve fiyat telefonla teyit edilir.","provider":{"@type":"Organization","@id":"https://tulparotokurtarma.com.tr/#tulpar","name":"Tulpar Oto Kurtarma","url":"https://tulparotokurtarma.com.tr/"},"areaServed":{"@type":"Place","name":"Menderes Mahallesi ve yakın çevresi, İstanbul"}}]}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18446979494"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','AW-18446979494');document.addEventListener('click',function(e){if(e.target.closest('a[href^="tel:"]')){gtag('event','conversion',{send_to:'AW-18446979494/UmrRCP7TnfscEKajmtxE',value:1,currency:'TRY'})}});document.addEventListener('click',function(e){var a=e.target.closest('a[href^="https://wa.me/"]');if(a&&typeof gtag==='function'){gtag('event','conversion',{send_to:'AW-18446979494/Wu8HCOq7sIgdEKajmtxE',value:1,currency:'TRY'});}});</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','AW-18446979494');
+/* Tulpar: Google website call conversion; only telephone links are redirected. */
+gtag('config', 'AW-18446979494/Xo9rCLH8j80dEKajmtxE', {
+  'phone_conversion_number': '0545 521 23 67',
+  'phone_conversion_callback': (function () {
+    var originalText = new WeakMap();
+    return function (formattedNumber, mobileNumber) {
+      var number = String(mobileNumber || '').trim();
+      var display = String(formattedNumber || '').trim();
+      if (!/^\+?\d{7,15}$/.test(number) || !display || !/\d/.test(display)) return;
+      function applyNumber() {
+        document.querySelectorAll('a[href="tel:+905455212367"],a[data-tulpar-call]').forEach(function (link) {
+          link.setAttribute('data-tulpar-call', '1');
+          link.setAttribute('href', 'tel:' + number);
+        });
+        var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        var node;
+        while ((node = walker.nextNode())) {
+          if (!node.parentElement || node.parentElement.closest('script,style,noscript,textarea,template,a[href^="https://wa.me/"]')) continue;
+          var source = originalText.get(node) || node.nodeValue;
+          var pattern = /(?:\+90[\s\u00a0]*545|0545)[\s\u00a0]*521[\s\u00a0]*23[\s\u00a0]*67(?!\d)/g;
+          var changed = source.replace(pattern, function () { return display; });
+          if (changed !== source || originalText.has(node)) {
+            originalText.set(node, source);
+            node.nodeValue = changed;
+          }
+        }
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyNumber, {once:true});
+      else if (document.body) applyNumber();
+    };
+  })()
+});
+/* End Tulpar website call conversion. */
+document.addEventListener('click',function(e){if(e.target.closest('a[href^="tel:"]')){gtag('event','conversion',{send_to:'AW-18446979494/UmrRCP7TnfscEKajmtxE',value:1,currency:'TRY'})}});document.addEventListener('click',function(e){var a=e.target.closest('a[href^="https://wa.me/"]');if(a&&typeof gtag==='function'){gtag('event','conversion',{send_to:'AW-18446979494/Wu8HCOq7sIgdEKajmtxE',value:1,currency:'TRY'});}});</script>
 </head>
 <body class="tr-page">
 <header class="tr-top"><div><a href="/" class="tr-brand">Tulpar Oto Kurtarma</a><a href="/hizmet-bolgeleri.html">Bölgeler</a></div></header>
