@@ -20,9 +20,15 @@ gtag('config', 'AW-18446979494/Xo9rCLH8j80dEKajmtxE', {
   'phone_conversion_callback': (function () {
     var originalText = new WeakMap();
     return function (formattedNumber, mobileNumber) {
-      var number = String(mobileNumber || '').trim();
-      var display = String(formattedNumber || '').trim();
-      if (!/^\+?\d{7,15}$/.test(number) || !display || !/\d/.test(display)) return;
+      function normalizePhone(value) {
+        var cleaned = String(value || '').trim().replace(/[\s\u00a0().-]/g, '');
+        return /^\+?\d{7,15}$/.test(cleaned) ? cleaned : '';
+      }
+      var number = normalizePhone(mobileNumber) || normalizePhone(formattedNumber);
+      var display = String(formattedNumber || '').trim() || number;
+      if (!number || !normalizePhone(display)) return;
+      // Google supplies an all-9s placeholder in its forced debug test only.
+      if (/^\+?9{7,15}$/.test(number) && !/^#google-wcc-(debug|force)$/i.test(window.location.hash)) return;
       function applyNumber() {
         document.querySelectorAll('a[href="tel:+905455212367"],a[data-tulpar-call]').forEach(function (link) {
           link.setAttribute('data-tulpar-call', '1');
